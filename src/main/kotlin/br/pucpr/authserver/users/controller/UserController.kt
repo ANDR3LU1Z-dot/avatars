@@ -39,11 +39,11 @@ class UserController(val service: UserService) {
     @PostMapping
     @PreAuthorize("permitAll()")
     fun insert(@Valid @RequestBody user: CreateUserRequest): ResponseEntity<UserResponse> {
-        println("✅✅✅ CHEGOU NO POST /users - ${user.email}")
+        println("CHEGOU NO POST /users - ${user.email}")
         val newUser = service.insert(user.toUser())
-        println("✅✅✅ USUÁRIO CRIADO - ID: ${newUser.id}")
+        println("USUÁRIO CRIADO - ID: ${newUser.id}")
         val avatarFileName = service.generateAutoAvatar(newUser)
-        println("✅✅✅ AVATAR GERADO - $avatarFileName")
+        println("AVATAR GERADO - $avatarFileName")
         newUser.avatar = avatarFileName
         val userWithAvatar = service.repository.save(newUser)
 

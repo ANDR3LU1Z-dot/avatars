@@ -177,14 +177,32 @@ class AvatarService(@Qualifier("fileStorage") val storage: FileStorage) {
 
     private fun generateUIAvatarUrl(name: String): String {
         val encodedName = java.net.URLEncoder.encode(name, "UTF-8")
-        return "https://ui-avatars.com/api/?" +
-                "name=$encodedName&" +
-                "size=256&" +
-                "background=0D8ABC&" +
-                "color=FFFFFF&" +
-                "bold=true&" +
-                "format=png&" +
-                "length=2"
+
+        val colors = listOf(
+            "1E88E5",
+            "43A047",
+            "F4511E",
+            "8E24AA",
+            "E53935",
+            "FB8C00",
+            "00897B",
+            "3949AB",
+            "D81B60",
+            "7CB342",
+            "5E35B1",
+            "039BE5",
+            "C0CA33",
+            "FDD835",
+            "FFB300",
+            "E65100"
+        )
+
+        val randomIndex = (0 until colors.size).random()
+        val randomColor = colors[randomIndex]
+
+        log.info("Cor selecionada: #$randomColor para usuário: $name")
+
+        return "https://ui-avatars.com/api/?name=$encodedName&size=200&background=$randomColor&color=ffffff&bold=true&format=png&length=2"
     }
 
     fun regenerateAvatar(user: User): String {

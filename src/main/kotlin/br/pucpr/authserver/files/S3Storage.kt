@@ -69,7 +69,7 @@ class S3Storage: FileStorage {
             val upload = transferManager.upload(BUCKET, path, inputStream, meta)
             val result = upload.waitForUploadResult()
 
-            LoggerFactory.getLogger("✅ Upload S3 concluído: ${result.key}")
+            LoggerFactory.getLogger("Upload S3 concluído: ${result.key}")
             return path
         } finally {
             transferManager.shutdownNow(false)
